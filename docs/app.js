@@ -1,16 +1,34 @@
 /**
  * AI Agent Arcade - Interactive Enhancements
+ * - Scrolled header surface separation
  * - Accessible Tabs with hidden="until-found" & beforematch synchronization
+ * - Live Omamori prompt customizer
  * - One-click Copy for AI Agent prompts, CLI commands, and share.txt
  * - Native <dialog closedby="any"> Lightbox for 1080x1350 Result Cards
+ * - Progressive scroll reveal (respects prefers-reduced-motion)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initScrolledHeader();
   initNavbar();
   initTabs();
+  initOmamoriInput();
   initCopyButtons();
   initCardLightbox();
+  initScrollReveal();
 });
+
+function initScrolledHeader() {
+  const header = document.querySelector('[data-site-header]');
+  if (!header) return;
+
+  const update = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}
 
 function initNavbar() {
   const toggleBtns = document.querySelectorAll('.menu-toggle-btn');
@@ -27,7 +45,6 @@ function initNavbar() {
       menu.classList.toggle('is-open', !isExpanded);
     });
 
-    // メニュー内のリンクをクリックしたら自動で閉じる
     menu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         btn.setAttribute('aria-expanded', 'false');
@@ -36,7 +53,6 @@ function initNavbar() {
     });
   });
 
-  // メニュー外をクリックしたら閉じる（Light Dismiss）
   document.addEventListener('click', (e) => {
     toggleBtns.forEach((btn) => {
       const menuId = btn.getAttribute('aria-controls');
@@ -50,7 +66,6 @@ function initNavbar() {
     });
   });
 
-  // Escキーで閉じる
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       toggleBtns.forEach((btn) => {
@@ -99,7 +114,7 @@ function initTabs() {
         targetTab.focus();
       }
       if (typeof targetTab.scrollIntoView === 'function') {
-        targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+        targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       }
     }
 
@@ -109,7 +124,6 @@ function initTabs() {
       });
     });
 
-    // Keyboard navigation fallback (Left/Right/Home/End) with selection follows focus
     tablist.addEventListener('keydown', (e) => {
       const currentIndex = tabs.indexOf(document.activeElement);
       if (currentIndex === -1) return;
@@ -131,7 +145,6 @@ function initTabs() {
       }
     });
 
-    // Sync tab state when browser Find-in-Page reveals a hidden="until-found" panel
     panels.forEach((panel, index) => {
       panel.addEventListener('beforematch', () => {
         if (tabs[index]) {
@@ -140,6 +153,21 @@ function initTabs() {
       });
     });
   });
+}
+
+function initOmamoriInput() {
+  const input = document.getElementById('omamori-input');
+  const slot = document.getElementById('prompt-omamori-slot');
+  if (!(input instanceof HTMLInputElement) || !slot) return;
+
+  const fallback = '冷えたカレーパン';
+  const sync = () => {
+    const val = input.value.trim();
+    slot.textContent = val.length > 0 ? val : fallback;
+  };
+
+  input.addEventListener('input', sync);
+  sync();
 }
 
 function initCopyButtons() {
@@ -183,7 +211,6 @@ function initCopyButtons() {
         await navigator.clipboard.writeText(text);
         showFeedback(btn, 'コピーしました！');
       } catch {
-        // Fallback selection
         const range = document.createRange();
         range.selectNodeContents(targetEl);
         const sel = window.getSelection();
@@ -219,23 +246,7 @@ function initCardLightbox() {
       }
       if (lightboxTitle) {
         if (name && outcome && omamori) {
-          lightboxTitle.replaceChildren();
-          const nameSpan = document.createElement('span');
-          nameSpan.className = 'title-phrase';
-          nameSpan.textContent = `${name}　`;
-
-          const detailSpan = document.createElement('span');
-          detailSpan.className = 'title-phrase';
-          detailSpan.style.fontWeight = '500';
-          detailSpan.style.color = 'var(--text-secondary)';
-          detailSpan.textContent = `（${outcome} ／ `;
-
-          const omamoriSpan = document.createElement('span');
-          omamoriSpan.className = 'title-phrase';
-          omamoriSpan.textContent = `${omamori}）`;
-          detailSpan.appendChild(omamoriSpan);
-
-          lightboxTitle.append(nameSpan, detailSpan);
+          lightboxTitle.textContent = `${name}（${outcome} ／ ${omamori}）`;
         } else {
           lightboxTitle.textContent = alt;
         }
@@ -244,7 +255,6 @@ function initCardLightbox() {
     });
   });
 
-  // Fallback light-dismiss for browsers where closedby="any" is not yet active
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) {
       dialog.close();
@@ -254,4 +264,32 @@ function initCardLightbox() {
   if (window.location.search.includes('lightbox=1') && triggers[0]) {
     triggers[0].dispatchEvent(new Event('click'));
   }
+}
+
+function initScrollReveal() {
+  const targets = document.querySelectorAll('[data-reveal]');
+  if (targets.length === 0) return;
+
+  if (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    !('IntersectionObserver' in window)
+  ) {
+    targets.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  document.documentElement.classList.add('js-ready');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  targets.forEach((el) => observer.observe(el));
 }
