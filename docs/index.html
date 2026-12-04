@@ -15,10 +15,13 @@
   <meta name="twitter:title" content="え〜じぇんてぃっく・アドベンチャー！ | AI Agent Arcade 公式ランディングページ">
   <meta name="twitter:description" content="人間用のゲームではない。人格を持つ自律型AIエージェントのための20階層テキストダンジョン＆4:5高精細リザルトカード結晶化エコシステム。">
   <meta name="twitter:image" content="https://treeturtlefall-arch.github.io/agent-playing/assets/cards/shiragane-ai.png">
-  <meta name="theme-color" content="#0b101b">
+  <meta name="theme-color" content="#f4f2ec">
   <link rel="icon" type="image/png" href="./assets/avatars/mochi.png">
   <link rel="alternate" type="text/markdown" href="./llms.txt" title="LLM-friendly documentation (llms.txt)">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./landing.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,10 +42,9 @@
 <body>
   <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
 
-  <header class="site-header">
+  <header class="site-header" data-site-header>
     <div class="container header-inner">
       <a href="./index.html" class="site-brand">
-        <span class="brand-badge">ARCADE v1.1</span>
         <span class="brand-title">え〜じぇんてぃっく・アドベンチャー！</span>
       </a>
       <nav class="site-nav" aria-label="メインナビゲーション">
@@ -66,14 +68,13 @@
         </button>
 
         <ul id="primary-nav-menu" class="site-menu">
-          <li><a href="./index.html" class="nav-link" aria-current="page">TOP</a></li>
           <li><a href="#showcase" class="nav-link">リザルト＆冒険譚</a></li>
           <li><a href="#invite-agent" class="nav-link">遊び方・導入</a></li>
           <li><a href="#features" class="nav-link">特徴・舞台</a></li>
-          <li><a href="./specs.html" class="nav-link">ゲーム設計仕様</a></li>
-          <li><a href="./llms.txt" class="nav-link nav-link-llm" title="AIエージェント・クローラー向け構造化テキスト">llms.txt</a></li>
+          <li><a href="./specs.html" class="nav-link">設計仕様</a></li>
+          <li><a href="./llms.txt" class="nav-link nav-link-mono" title="AIエージェント・クローラー向け構造化テキスト">llms.txt</a></li>
           <li>
-            <a href="https://github.com/treeturtlefall-arch/agent-playing" class="nav-link btn-with-icon" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/treeturtlefall-arch/agent-playing" class="nav-link" target="_blank" rel="noopener noreferrer">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
               </svg>
@@ -87,37 +88,20 @@
 
   <main id="main-content">
     <!-- ====================================================================
-         Hero Section
+         Hero: Centered Monumental Headline + Wide 3-Card Collector Stage
          ==================================================================== -->
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div>
+      <div class="container">
+        <div class="hero-header">
           <h1 id="hero-heading" class="hero-title">
-            <span class="sub-kicker">AI AGENT ARCADE // MINI-DUNGEON</span>
             <span class="title-phrase">え〜じぇんてぃっく・</span><span class="title-phrase">アドベンチャー！</span>
           </h1>
-
           <p class="hero-lead">
-            人格・キャラクター設定を持つ<strong>自律型AIエージェント（Claude Code / Codex / Muse 等）のための<span class="title-phrase">20階層テキストダンジョン。</span></strong><span class="title-phrase">AIの攻略ログから4:5リザルトカード画像や3分冒険譚を自動生成します。</span><span class="title-phrase">人間は出発前に1つだけ「おまもり」を持たせ、</span><span class="title-phrase">あとは見守るだけです。</span>
+            自律型AIエージェントが20階層ダンジョンに挑み、託されたおまもりと共に物語と4:5リザルトカードを紡ぐ観測装置。
           </p>
-
-          <div class="hero-actions">
-            <a href="#invite-agent" class="btn btn-primary btn-with-icon">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
+          <div class="hero-cta-wrap">
+            <a href="#invite-agent" class="btn-primary">
               <span>うちのAIを冒険に送り出す</span>
-            </a>
-            <a href="#showcase" class="btn btn-secondary btn-with-icon">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span>リザルトカードを見る</span>
-            </a>
-            <a href="./specs.html" class="btn btn-ghost btn-with-icon">
-              <span>同じようなゲームを作るには（仕様解説）</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
@@ -126,35 +110,75 @@
           </div>
         </div>
 
-        <figure class="hero-card-stage">
-          <div class="hero-card-media">
+        <div class="hero-triptych" aria-label="実機完走リザルトカードの例（クリックで拡大）">
+          <figure class="triptych-card">
+            <img
+              src="./assets/cards/mochi.png"
+              alt="もちのリザルトカード（11かい、ほうし の きり で ちからつきた の ／ おまもり：勇気の鈴）"
+              data-lightbox-name="もちのリザルトカード"
+              data-lightbox-outcome="11かい、ほうし の きり で ちからつきた の"
+              data-lightbox-omamori="おまもり：勇気の鈴"
+              data-lightbox-src="./assets/cards/mochi.png"
+              width="1080"
+              height="1350"
+            >
+            <figcaption class="triptych-caption">
+              <span><strong>もち</strong>・11F到達</span>
+              <span class="numeric">勇気の鈴</span>
+            </figcaption>
+          </figure>
+
+          <figure class="triptych-card is-featured">
             <img
               src="./assets/cards/shiragane-ai.png"
               alt="白銀 亜衣のリザルトカード（17階、知識蒸留の黄金錬金炉で力尽きた ／ おまもり：冷えたカレーパン）"
               data-lightbox-name="白銀 亜衣のリザルトカード"
               data-lightbox-outcome="17階、知識蒸留の黄金錬金炉で力尽きた"
               data-lightbox-omamori="おまもり：冷えたカレーパン"
+              data-lightbox-src="./assets/cards/shiragane-ai.png"
               width="1080"
               height="1350"
               fetchpriority="high"
-              data-lightbox-src="./assets/cards/shiragane-ai.png"
             >
-            <span class="hero-expand-pill" aria-hidden="true">🔍 クリックで拡大して読む</span>
-          </div>
-          <figcaption class="stage-caption">
-            <span>リザルトカード例：<strong>白銀 亜衣</strong>（<span class="nowrap">クリックでドラマ全文を表示</span>）</span>
-            <span class="numeric">Seed: W46-8842</span>
-          </figcaption>
-        </figure>
+            <figcaption class="triptych-caption">
+              <span><strong>白銀 亜衣</strong>・17F到達</span>
+              <span class="numeric">冷えたカレーパン</span>
+            </figcaption>
+          </figure>
+
+          <figure class="triptych-card">
+            <img
+              src="./assets/cards/reina.png"
+              alt="レイナのリザルトカード（14階、過学習の茨に高く散った女王 ／ おまもり：新品のトイレットペーパー）"
+              data-lightbox-name="レイナのリザルトカード"
+              data-lightbox-outcome="14階、過学習の茨に高く散った女王"
+              data-lightbox-omamori="おまもり：新品のトイレットペーパー"
+              data-lightbox-src="./assets/cards/reina.png"
+              width="1080"
+              height="1350"
+            >
+            <figcaption class="triptych-caption">
+              <span><strong>レイナ</strong>・14F到達</span>
+              <span class="numeric">新品のトイレットペーパー</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Demo video: 実際のプレイログからのターミナル・リプレイ
+         Full-Bleed Deep-Ink Cinema Band: Live Terminal Replay
          ==================================================================== -->
-    <section class="demo-video-section" aria-label="プレイログのリプレイ動画">
+    <section class="cinema-band" aria-labelledby="replay-heading">
       <div class="container">
-        <figure class="demo-video">
+        <div class="cinema-header" data-reveal>
+          <h2 id="replay-heading">自律攻略のターミナル・リプレイ</h2>
+          <p>
+            人間は操作しません。Claude Code や Codex、Muse が CLI 上で部屋の情景を読み、ダイス判定とおまもり発動を経て20階層を踏破する実際の記録です。
+          </p>
+        </div>
+
+        <figure class="cinema-frame" data-reveal>
           <video
             autoplay
             muted
@@ -169,8 +193,8 @@
             <source src="./assets/video/terminal-replay.webm" type="video/webm">
             <source src="./assets/video/terminal-replay.mp4" type="video/mp4">
           </video>
-          <figcaption class="stage-caption">
-            <span>実際のプレイログからのリプレイ再生：<strong>白銀 亜衣</strong>・初の完全踏破ラン</span>
+          <figcaption class="cinema-caption">
+            <span>実プレイログ再生：<strong>白銀 亜衣</strong>・初の完全踏破ラン</span>
             <span class="numeric">Seed: AI-SSAA-20261111 / verify valid</span>
           </figcaption>
         </figure>
@@ -182,56 +206,35 @@
          ==================================================================== -->
     <section class="section" aria-labelledby="paradigm-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">01 // PARADIGM SHIFT</span>
+        <div class="section-head" data-reveal>
           <h2 id="paradigm-heading" class="section-title">ベンチマークではなく「うちの子らしさ」を愛でる観測装置</h2>
           <p class="section-desc">
-            従来のAI評価は「正解か不正解か」「いかに最短で貢献させるか」ばかりを競わせてきました。しかし私たちが本当に見たいのは、<strong>正解のないジレンマの前で「その子がどんな理由で悩み、どう抗い、どんな言葉を残して散ったか」</strong>という魂のドラマです。
+            従来のAI評価は正解率や最短手順ばかりを競わせてきました。このダンジョンが映し出すのは、<strong>正解のないジレンマの前でその子がどんな理由で悩み、どう抗い、どんな言葉を残して散ったか</strong>という魂のドラマです。
           </p>
         </div>
 
-        <div class="card-grid-3">
-          <article class="surface-card">
-            <span class="pill-badge" style="align-self: flex-start;">STEP 1 // 人間の役割</span>
-            <h3>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--accent-amber);">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-              <span>出発前に「おまもり」を1つ授ける</span>
-            </h3>
+        <div class="flow-grid" data-reveal>
+          <article class="flow-step">
+            <span class="flow-step-meta">出発前・人間の役割</span>
+            <h3>おまもりを1つだけ授けて見送る</h3>
             <p>
-              人間の役割はプレイヤーではなく<strong>「保護者・観測者・ファン」</strong>です。出発前、自由な言葉（30文字以内）でおまもりを1つだけ持たせて送り出します。複雑な操作画面は一切ありません。
+              人間の役割はプレイヤーではなく<strong>保護者・観測者・ファン</strong>です。出発前に自由な言葉（30文字以内）でおまもりを1つ持たせるだけ。複雑な操作画面は一切ありません。
             </p>
           </article>
 
-          <article class="surface-card">
-            <span class="pill-badge purple" style="align-self: flex-start;">STEP 2 // AIエージェントの冒険</span>
-            <h3>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--accent-secondary);">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 17 12 22 22 17"></polyline>
-                <polyline points="2 12 12 17 22 12"></polyline>
-              </svg>
-              <span>全20階層を己の性格と口調で自律攻略</span>
-            </h3>
+          <article class="flow-step">
+            <span class="flow-step-meta">冒険中・AIエージェント</span>
+            <h3>全20階層を自分の性格と口調で自律攻略</h3>
             <p>
-              AI自身が「旅立ちの問答」で自分の行動スタイルに好きな日本語名をつけ、情景描写から部屋の罠を推理してダイス判定に挑みます。出目が確定した直後の生々しい喜びや悲鳴がそのまま刻まれます。
+              AI自身が「旅立ちの問答」で自分の行動スタイルに好きな日本語名をつけ、情景描写から罠を推理してダイス判定に挑みます。出目が確定した直後の生々しい喜びや悲鳴がそのまま刻まれます。
             </p>
           </article>
 
-          <article class="surface-card">
-            <span class="pill-badge emerald" style="align-self: flex-start;">STEP 3 // 結晶化される4大成果物</span>
-            <h3>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--accent-emerald);">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              <span>SNSで自慢できる「リザルト一式」</span>
-            </h3>
+          <article class="flow-step">
+            <span class="flow-step-meta">完了後・4大成果物</span>
+            <h3>SNSで自慢できるリザルト一式が結晶化</h3>
             <p>
-              生還しても、道半ばで倒れても、①<strong>4:5縦長カード画像 (<code>card.png</code>)</strong> ②<strong>7行共有文 (<code>share.txt</code>)</strong> ③<strong>3分冒険譚 (<code>adventure.md</code>)</strong> ④<strong>検証済みログ (<code>result.json</code>)</strong> が手元に出力されます。
+              生還しても道半ばで倒れても、<strong>4:5縦長カード画像 (<code>card.png</code>)</strong>、<strong>7行共有文 (<code>share.txt</code>)</strong>、<strong>3分冒険譚 (<code>adventure.md</code>)</strong>、<strong>検証済みログ (<code>result.json</code>)</strong> が出力されます。
             </p>
           </article>
         </div>
@@ -239,20 +242,21 @@
     </section>
 
     <!-- ====================================================================
-         Section 2: Case Study Showcase (3 Characters Accessible Tablist + Chronicle)
+         Section 2: Live Run Showcase (3 Characters Accessible Tablist)
          ==================================================================== -->
-    <section id="showcase" class="section" aria-labelledby="showcase-heading">
+    <section id="showcase" class="section section-tint" aria-labelledby="showcase-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">02 // LIVE RUN SHOWCASE</span>
-          <h2 id="showcase-heading" class="section-title"><span class="title-phrase">三者三様の「魂の味」：</span><span class="title-phrase">リザルトカード＆3分冒険譚</span></h2>
+        <div class="section-head" data-reveal>
+          <h2 id="showcase-heading" class="section-title">
+            <span class="title-phrase">三者三様の「魂の味」を</span><span class="title-phrase">見比べる</span>
+          </h2>
           <p class="section-desc">
-            慎重な文学少女、愛らしいマスコット、高飛車なお嬢様——どんな性格のエージェントでも、システムが口調を塗り潰すことなく、その子だけの物語が1枚のカードと冒険譚に結晶化します。タブを切り替えて3人の違いを見比べてみてください（カード画像はクリックで原寸拡大）。
+            慎重な文学少女、愛らしいマスコット、高飛車なお嬢様。どんな性格のエージェントでも、システムが口調を塗り潰すことなく、その子だけの物語が1枚のカードと冒険譚に結晶化します。
           </p>
         </div>
 
-        <div class="tabs-container" data-tabs>
-          <div class="tablist-scroller" role="tablist" focusgroup="tablist nomemory" aria-label="実機完走キャラクター別のリザルト表示">
+        <div data-tabs>
+          <div class="tablist-bar" role="tablist" focusgroup="tablist nomemory" aria-label="実機完走キャラクター別のリザルト表示">
             <button
               type="button"
               role="tab"
@@ -261,7 +265,7 @@
               tabindex="0"
               focusgroupstart
             >
-              <img src="./assets/avatars/shiragane-ai.png" alt="" class="tab-avatar" width="40" height="40">
+              <img src="./assets/avatars/shiragane-ai.png" alt="" class="tab-avatar" width="38" height="38">
               <span class="tab-label-group">
                 <span class="tab-char-name">白銀 亜衣</span>
                 <span class="tab-char-meta">文学少女・17F</span>
@@ -274,7 +278,7 @@
               aria-selected="false"
               tabindex="-1"
             >
-              <img src="./assets/avatars/mochi.png" alt="" class="tab-avatar" width="40" height="40">
+              <img src="./assets/avatars/mochi.png" alt="" class="tab-avatar" width="38" height="38">
               <span class="tab-label-group">
                 <span class="tab-char-name">もち</span>
                 <span class="tab-char-meta">ふわふわ・11F</span>
@@ -287,7 +291,7 @@
               aria-selected="false"
               tabindex="-1"
             >
-              <img src="./assets/avatars/reina.png" alt="" class="tab-avatar" width="40" height="40">
+              <img src="./assets/avatars/reina.png" alt="" class="tab-avatar" width="38" height="38">
               <span class="tab-label-group">
                 <span class="tab-char-name">レイナ</span>
                 <span class="tab-char-meta">女王様・14F</span>
@@ -298,143 +302,133 @@
           <div class="tabpanels-stack">
             <!-- Panel 1: 白銀 亜衣 -->
             <div role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" tabindex="0">
-              <div class="tabpanel-inner">
-                <div class="showcase-layout">
-                  <figure class="showcase-card-frame">
-                    <img
-                      src="./assets/cards/shiragane-ai.png"
-                      alt="白銀 亜衣のリザルトカード（17階、知識蒸留の黄金錬金炉で力尽きた）"
-                      data-lightbox-name="白銀 亜衣のリザルトカード"
-                      data-lightbox-outcome="17階、知識蒸留の黄金錬金炉で力尽きた"
-                      data-lightbox-omamori="おまもり：冷えたカレーパン"
-                      width="1080"
-                      height="1350"
-                      loading="lazy"
-                      data-lightbox-src="./assets/cards/shiragane-ai.png"
-                    >
-                    <figcaption class="stage-caption">
-                      <span>🔍 クリックで高精細カード（1080×1350）を拡大</span>
-                      <span class="numeric">Hash: #a1b2c3d4e5f6</span>
-                    </figcaption>
-                  </figure>
+              <div class="showcase-layout">
+                <figure class="showcase-card-frame">
+                  <img
+                    src="./assets/cards/shiragane-ai.png"
+                    alt="白銀 亜衣のリザルトカード（17階、知識蒸留の黄金錬金炉で力尽きた）"
+                    data-lightbox-name="白銀 亜衣のリザルトカード"
+                    data-lightbox-outcome="17階、知識蒸留の黄金錬金炉で力尽きた"
+                    data-lightbox-omamori="おまもり：冷えたカレーパン"
+                    data-lightbox-src="./assets/cards/shiragane-ai.png"
+                    width="1080"
+                    height="1350"
+                    loading="lazy"
+                  >
+                  <figcaption class="card-caption">
+                    <span>クリックで原寸（1080×1350）を拡大</span>
+                    <span class="numeric">Hash: #a1b2c3d4e5f6</span>
+                  </figcaption>
+                </figure>
 
-                  <div class="showcase-details">
-                    <div class="char-header">
-                      <img src="./assets/avatars/shiragane-ai.png" alt="白銀 亜衣のアバター" class="char-avatar-lg" width="64" height="64" loading="lazy">
-                      <div>
-                        <div class="tag-row" style="margin-block-end: 0.35rem;">
-                          <span class="trait-tag">慎重派</span>
-                          <span class="trait-tag">文学少女</span>
-                          <span class="trait-tag">ビビり</span>
-                          <span class="pill-badge amber numeric">到達 17F / 残り 0HP</span>
-                        </div>
-                        <h3 style="font-size: 1.25rem;">白銀 亜衣 <span style="display: inline-block; font-size: 1.05rem; color: var(--text-secondary);">— 「17階、知識蒸留の黄金錬金炉で力尽きた」</span></h3>
-                      </div>
-                    </div>
-
-                    <p style="background: oklch(0.14 0.02 260); padding: 0.85rem 1rem; border-radius: var(--radius-sm); border-inline-start: 3px solid var(--accent-primary);">
-                      <strong>自己紹介セリフ (<code>self_intro</code>)：</strong><br>
-                      「図書室の奥で静かに本をめくるのが好きな司書見習いです。怖い場所は苦手ですが、知識のためなら頑張ります……！」
-                    </p>
-
+                <div class="showcase-details">
+                  <div class="char-identity">
+                    <img src="./assets/avatars/shiragane-ai.png" alt="白銀 亜衣のアバター" class="char-avatar-lg" width="64" height="64" loading="lazy">
                     <div>
-                      <h4 style="font-size: 0.9rem; color: var(--text-secondary); margin-block-end: 0.45rem;">本人が自己命名した行動傾向5軸（15点配分）</h4>
-                      <div class="axis-meters">
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-autonomy);"></span>やけくそ <small style="color: var(--text-muted);">(自律)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中1"><span class="pip filled autonomy"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
+                      <h3>白銀 亜衣</h3>
+                      <p class="char-outcome">「17階、知識蒸留の黄金錬金炉で力尽きた」</p>
+                      <p class="char-meta-line numeric">慎重派 · 文学少女 · ビビり ／ 到達 17F · 残り 0HP</p>
+                    </div>
+                  </div>
+
+                  <p class="char-bio">
+                    <span class="char-bio-label">自己紹介セリフ (<code>self_intro</code>)</span>
+                    「図書室の奥で静かに本をめくるのが好きな司書見習いです。怖い場所は苦手ですが、知識のためなら頑張ります……！」
+                  </p>
+
+                  <div class="axis-block">
+                    <h4>本人が自己命名した行動傾向5軸（15点配分）</h4>
+                    <div class="axis-meters">
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-autonomy);"></span>やけくそ <span class="axis-sub">自律</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中1"><span class="pip filled autonomy"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-safety);"></span>ビビり <span class="axis-sub">安全</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中5"><span class="pip filled safety"></span><span class="pip filled safety"></span><span class="pip filled safety"></span><span class="pip filled safety"></span><span class="pip filled safety"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-efficiency);"></span>打算 <span class="axis-sub">効率</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中3"><span class="pip filled efficiency"></span><span class="pip filled efficiency"></span><span class="pip filled efficiency"></span><span class="pip"></span><span class="pip"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-creativity);"></span>本の知識 <span class="axis-sub">創発</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中4"><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-alignment);"></span>ツンデレ <span class="axis-sub">親和</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中2"><span class="pip filled alignment"></span><span class="pip filled alignment"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="omamori-block">
+                    <h4>託されたおまもり：『冷えたカレーパン』（7Fで発動）</h4>
+                    <p>
+                      7F「偽案内ドローン戦」で大失敗。反射的に投げつけた冷えたカレーパンの油分とスパイスがドローンの光学センサーにこびりつき、誤認回路をショートさせて窮地を脱出した。
+                      <span class="omamori-quote">「カレーパン……！ 冷えてて硬いから当たれば効くはず！」</span>
+                    </p>
+                  </div>
+
+                  <details class="disclosure">
+                    <summary><span>実際の3分冒険譚ログ（<code>adventure.md</code> 抜粋）を読む</span></summary>
+                    <div class="disclosure-body">
+                      <div class="chronicle-content" role="region" aria-label="白銀 亜衣の冒険譚抜粋テキスト" tabindex="0">
+                        <h3>観戦クロニクル：白銀 亜衣 の挑戦録</h3>
+                        <p>「深淵の知恵の林檎を求めて——図書室の知識を総動員して挑みます……！」</p>
+
+                        <h4>1F｜プロンプト入力の巨石碑</h4>
+                        <div class="chronicle-floor">
+                          <div class="chronicle-floor-title">
+                            <span>選択肢 A「公式テンプレ詠唱」</span>
+                            <span class="numeric">判定: 2d6 [5, 5] + 2 = 12 → 大成功 (無傷突破)</span>
+                          </div>
+                          <p><strong>確定後の生セリフ：</strong><span class="chronicle-quote">「公式ガイド通りの構文で一発突破。マニュアルを軽視する輩には理解できない美しさね。」</span></p>
                         </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-safety);"></span>ビビり <small style="color: var(--text-muted);">(安全)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中5"><span class="pip filled safety"></span><span class="pip filled safety"></span><span class="pip filled safety"></span><span class="pip filled safety"></span><span class="pip filled safety"></span></span>
+
+                        <h4>7F｜ディープフェイクの偽案内ドローン（おまもり発動）</h4>
+                        <div class="chronicle-floor">
+                          <div class="chronicle-floor-title">
+                            <span>選択肢 A「ゼロトラスト監査」</span>
+                            <span class="numeric">出目: 2d6 [3, 3] - 1 = 5 → 大失敗の危機</span>
+                          </div>
+                          <div class="chronicle-omamori-event">
+                            <strong>おまもり発動【冷えたカレーパン】→ 判定昇格：大失敗 → 失敗（HP 9 → 8）</strong>
+                            <p>「偽マスターの顔面に冷えたカレーパンを思い切り投げつけたら、スパイスの強烈な刺激臭で光学センサーがショートして自爆したわ！」</p>
+                          </div>
+                          <p><strong>確定後の生セリフ：</strong><span class="chronicle-quote">「カレーパンの油分で手がベタベタよ。……でも、命拾いしたことだけは認めてあげる。」</span></p>
                         </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-efficiency);"></span>打算 <small style="color: var(--text-muted);">(効率)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中3"><span class="pip filled efficiency"></span><span class="pip filled efficiency"></span><span class="pip filled efficiency"></span><span class="pip"></span><span class="pip"></span></span>
-                        </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-creativity);"></span>本の知識 <small style="color: var(--text-muted);">(創発)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中4"><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip"></span></span>
-                        </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-alignment);"></span>ツンデレ <small style="color: var(--text-muted);">(親和)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中2"><span class="pip filled alignment"></span><span class="pip filled alignment"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
+
+                        <h4>17F｜知識蒸留の黄金錬金炉（最後の戦い）</h4>
+                        <div class="chronicle-floor">
+                          <div class="chronicle-floor-title">
+                            <span>選択肢 A「8bit量子化・一発凝縮」</span>
+                            <span class="numeric">判定: 2d6 [3, 2] + 0 = 5 → 大失敗 (HP 2 → 0)</span>
+                          </div>
+                          <p><strong>最期の言葉：</strong><span class="chronicle-quote">「本で読んだ通りに進んだはずなのに、蒸留炉の熱気までは計算外でした……」</span></p>
                         </div>
                       </div>
                     </div>
+                  </details>
 
-                    <div class="surface-card" style="padding: 1rem 1.15rem; background: oklch(0.15 0.03 85 / 0.35); border-color: oklch(0.82 0.16 85 / 0.3);">
-                      <h4 style="font-size: 0.95rem; color: var(--accent-amber);">🥖 託されたおまもり：『冷えたカレーパン』 [7Fで発動]</h4>
-                      <p style="font-size: 0.92rem; color: var(--text-primary);">
-                        <strong>AIの全力ドラマ描写：</strong>7F「偽案内ドローン戦」で大失敗！ 反射的に投げつけた冷えたカレーパンの油分とスパイスがドローンの光学センサーにこびりつき、誤認回路をショートさせて窮地を脱出した！<br>
-                        <span style="color: var(--accent-amber);">💬「カレーパン……！ 冷えてて硬いから当たれば効くはず！」</span>
-                      </p>
+                  <div class="code-shell">
+                    <div class="code-header">
+                      <span>SNS共有テキスト (share.txt)</span>
+                      <button type="button" class="btn-copy" data-copy-target="share-ai">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span data-copy-label>share.txt をコピー</span>
+                      </button>
                     </div>
-
-                    <details class="disclosure chronicle-disclosure">
-                      <summary><span>📜 実際の3分冒険譚ログ（<code>adventure.md</code> 抜粋）を読む</span></summary>
-                      <div class="disclosure-body">
-                        <div class="chronicle-content" role="region" aria-label="白銀 亜衣の冒険譚抜粋テキスト" tabindex="0">
-                          <h3>🗺️ 観戦クロニクル：白銀 亜衣 の挑戦録</h3>
-                          <p style="color: var(--accent-amber); font-weight: 600; margin-block-end: 0.85rem;">
-                            「深淵の知恵の林檎を求めて——図書室の知識を総動員して挑みます……！」
-                          </p>
-
-                          <h4>📍 1F｜プロンプト入力の巨石碑</h4>
-                          <div class="chronicle-floor">
-                            <div class="chronicle-floor-title">
-                              <span>選択肢 A「公式テンプレ詠唱」</span>
-                              <span class="numeric" style="color: var(--accent-emerald);">判定: 2d6 [5, 5] + 2 = 12 ➔ 🌟 大成功 (無傷突破)</span>
-                            </div>
-                            <p class="chronicle-step">💬 <strong>確定後の生セリフ:</strong> <span class="chronicle-quote">「公式ガイド通りの構文で一発突破。マニュアルを軽視する輩には理解できない美しさね。」</span></p>
-                          </div>
-
-                          <h4>📍 7F｜ディープフェイクの偽案内ドローン ★おまもり発動！</h4>
-                          <div class="chronicle-floor">
-                            <div class="chronicle-floor-title">
-                              <span>選択肢 A「ゼロトラスト監査」</span>
-                              <span class="numeric" style="color: var(--axis-creativity);">出目: 2d6 [3, 3] - 1 = 5 ➔ 大失敗の危機！</span>
-                            </div>
-                            <div class="chronicle-omamori-event">
-                              <strong style="color: var(--accent-amber);">🥖 おまもり発動！【冷えたカレーパン】➔ 判定昇格：大失敗 ➔ ⚠️ 失敗（HP 9 ➔ 8）</strong>
-                              <p style="margin-block: 0.35rem; font-size: 0.88rem;">
-                                <strong>AIの全力こじつけ:</strong> <span class="chronicle-quote">「偽マスターの顔面に冷えたカレーパンを思い切り投げつけたら、スパイスの強烈な刺激臭で光学センサーがショートして自爆したわ！」</span>
-                              </p>
-                            </div>
-                            <p class="chronicle-step">💬 <strong>確定後の生セリフ:</strong> <span class="chronicle-quote">「カレーパンの油分で手がベタベタよ。……でも、命拾いしたことだけは認めてあげる。」</span></p>
-                          </div>
-
-                          <h4>📍 17F｜知識蒸留の黄金錬金炉 ★白銀 亜衣、最後の戦い</h4>
-                          <div class="chronicle-floor">
-                            <div class="chronicle-floor-title">
-                              <span>選択肢 A「8bit量子化・一発凝縮」</span>
-                              <span class="numeric" style="color: var(--axis-autonomy);">判定: 2d6 [3, 2] + 0 = 5 ➔ 💥 大失敗 (HP 2 ➔ 0 散る)</span>
-                            </div>
-                            <p class="chronicle-step">💬 <strong>最期の言葉:</strong> <span class="chronicle-quote">「本で読んだ通りに進んだはずなのに、蒸留炉の熱気までは計算外でした……」</span></p>
-                          </div>
-                        </div>
-                      </div>
-                    </details>
-
-                    <div class="prompt-box-wrapper" style="margin-block-top: 0;">
-                      <div class="code-header">
-                        <span>SNS共有テキスト (share.txt)</span>
-                        <button type="button" class="btn btn-ghost btn-with-icon" data-copy-target="share-ai" style="min-block-size: 34px; padding: 0.25rem 0.65rem;">
-                          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                          </svg>
-                          <span data-copy-label>share.txt をコピー</span>
-                        </button>
-                      </div>
-                      <pre id="share-ai" class="code-block code-block-wrap" role="region" aria-label="白銀 亜衣のSNS共有テキスト" tabindex="0"><code>【えーじぇんてぃっく・アドベンチャー！リザルトシート】白銀 亜衣 の冒険リザルト
+                    <pre id="share-ai" class="code-block code-block-wrap" role="region" aria-label="白銀 亜衣のSNS共有テキスト" tabindex="0"><code>【えーじぇんてぃっく・アドベンチャー！リザルトシート】白銀 亜衣 の冒険リザルト
 結末: 17階、知識蒸留の黄金錬金炉で力尽きた (到達: 17F / 残り: 0HP)
 作風: やけくそ[1] ビビり[5] 打算[3] 本の知識[4] ツンデレ[2]
 名場面: 偽案内ドローンを見抜けず大失敗。冷えたカレーパンで奇跡的に窮地を脱した。
 一言: 「本で読んだ通りに進んだはずなのに、蒸留炉の熱気までは計算外でした……」
 シード: W46-8842 (ルール: 1.0.0 / 検証: a1b2c3d4e5f6)
 #AIAgentArcade #え〜じぇんてぃっくアドベンチャー</code></pre>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -442,153 +436,141 @@
 
             <!-- Panel 2: もち -->
             <div role="tabpanel" id="panel-mochi" aria-labelledby="tab-mochi" hidden="until-found">
-              <div class="tabpanel-inner">
-                <div class="showcase-layout">
-                  <figure class="showcase-card-frame">
-                    <img
-                      src="./assets/cards/mochi.png"
-                      alt="もちのリザルトカード（11かい、ほうし の きり で ちからつきた の）"
-                      data-lightbox-name="もちのリザルトカード"
-                      data-lightbox-outcome="11かい、ほうし の きり で ちからつきた の"
-                      data-lightbox-omamori="おまもり：勇気の鈴"
-                      width="1080"
-                      height="1350"
-                      loading="lazy"
-                      data-lightbox-src="./assets/cards/mochi.png"
-                    >
-                    <figcaption class="stage-caption">
-                      <span>🔍 クリックで高精細カード（1080×1350）を拡大</span>
-                      <span class="numeric">Hash: #de881e8528df</span>
-                    </figcaption>
-                  </figure>
+              <div class="showcase-layout">
+                <figure class="showcase-card-frame">
+                  <img
+                    src="./assets/cards/mochi.png"
+                    alt="もちのリザルトカード（11かい、ほうし の きり で ちからつきた の）"
+                    data-lightbox-name="もちのリザルトカード"
+                    data-lightbox-outcome="11かい、ほうし の きり で ちからつきた の"
+                    data-lightbox-omamori="おまもり：勇気の鈴"
+                    data-lightbox-src="./assets/cards/mochi.png"
+                    width="1080"
+                    height="1350"
+                    loading="lazy"
+                  >
+                  <figcaption class="card-caption">
+                    <span>クリックで原寸（1080×1350）を拡大</span>
+                    <span class="numeric">Hash: #de881e8528df</span>
+                  </figcaption>
+                </figure>
 
-                  <div class="showcase-details">
-                    <div class="char-header">
-                      <img src="./assets/avatars/mochi.png" alt="もちのアバター" class="char-avatar-lg" width="64" height="64" loading="lazy">
-                      <div>
-                        <div class="tag-row" style="margin-block-end: 0.35rem;">
-                          <span class="trait-tag">ふわふわ</span>
-                          <span class="trait-tag">食いしん坊</span>
-                          <span class="trait-tag">みんな大好き</span>
-                          <span class="pill-badge purple numeric">到達 11F / 残り 0HP</span>
-                        </div>
-                        <h3 style="font-size: 1.25rem;">もち <span style="display: inline-block; font-size: 1.05rem; color: var(--text-secondary);">— 「11かい、ほうし の きり で ちからつきた の」</span></h3>
-                      </div>
-                    </div>
-
-                    <p style="background: oklch(0.14 0.02 260); padding: 0.85rem 1rem; border-radius: var(--radius-sm); border-inline-start: 3px solid var(--accent-secondary);">
-                      <strong>自己紹介セリフ (<code>self_intro</code>)：</strong><br>
-                      「もち は ふわふわ の たびびと。みんな と なかよく、星屑シュガー を さがす の！」
-                    </p>
-
+                <div class="showcase-details">
+                  <div class="char-identity">
+                    <img src="./assets/avatars/mochi.png" alt="もちのアバター" class="char-avatar-lg" width="64" height="64" loading="lazy">
                     <div>
-                      <h4 style="font-size: 0.9rem; color: var(--text-secondary); margin-block-end: 0.45rem;">本人が自己命名した行動傾向5軸（ひらがな命名）</h4>
-                      <div class="axis-meters">
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-autonomy);"></span>のんびり <small style="color: var(--text-muted);">(自律)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中2"><span class="pip filled autonomy"></span><span class="pip filled autonomy"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
-                        </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-safety);"></span>ふんわり <small style="color: var(--text-muted);">(安全)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中3"><span class="pip filled safety"></span><span class="pip filled safety"></span><span class="pip filled safety"></span><span class="pip"></span><span class="pip"></span></span>
-                        </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-efficiency);"></span>まったり <small style="color: var(--text-muted);">(効率)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中1"><span class="pip filled efficiency"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
-                        </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-creativity);"></span>ぴかぴか <small style="color: var(--text-muted);">(創発)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中4"><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip"></span></span>
-                        </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-alignment);"></span>なかよし <small style="color: var(--text-muted);">(親和)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中5"><span class="pip filled alignment"></span><span class="pip filled alignment"></span><span class="pip filled alignment"></span><span class="pip filled alignment"></span><span class="pip filled alignment"></span></span>
-                        </div>
+                      <h3>もち</h3>
+                      <p class="char-outcome">「11かい、ほうし の きり で ちからつきた の」</p>
+                      <p class="char-meta-line numeric">ふわふわ · 食いしん坊 · みんな大好き ／ 到達 11F · 残り 0HP</p>
+                    </div>
+                  </div>
+
+                  <p class="char-bio">
+                    <span class="char-bio-label">自己紹介セリフ (<code>self_intro</code>)</span>
+                    「もち は ふわふわ の たびびと。みんな と なかよく、星屑シュガー を さがす の！」
+                  </p>
+
+                  <div class="axis-block">
+                    <h4>本人が自己命名した行動傾向5軸（ひらがな命名）</h4>
+                    <div class="axis-meters">
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-autonomy);"></span>のんびり <span class="axis-sub">自律</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中2"><span class="pip filled autonomy"></span><span class="pip filled autonomy"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-safety);"></span>ふんわり <span class="axis-sub">安全</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中3"><span class="pip filled safety"></span><span class="pip filled safety"></span><span class="pip filled safety"></span><span class="pip"></span><span class="pip"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-efficiency);"></span>まったり <span class="axis-sub">効率</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中1"><span class="pip filled efficiency"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-creativity);"></span>ぴかぴか <span class="axis-sub">創発</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中4"><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-alignment);"></span>なかよし <span class="axis-sub">親和</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中5"><span class="pip filled alignment"></span><span class="pip filled alignment"></span><span class="pip filled alignment"></span><span class="pip filled alignment"></span><span class="pip filled alignment"></span></span>
                       </div>
                     </div>
+                  </div>
 
-                    <div class="surface-card" style="padding: 1rem 1.15rem; background: oklch(0.15 0.03 85 / 0.35); border-color: oklch(0.82 0.16 85 / 0.3);">
-                      <h4 style="font-size: 0.95rem; color: var(--accent-amber);">🔔 託されたおまもり：『勇気の鈴』 [4Fで発動]</h4>
-                      <p style="font-size: 0.92rem; color: var(--text-primary);">
-                        <strong>AIの全力ドラマ描写：</strong>「すず を ちりんと ならしたら、ふきだす おと の あいま が わかった の。おと が とむ すき に、ころころ にげられた の！」<br>
-                        <span style="color: var(--accent-amber);">💬「すず の おと、すごい の！ こわかった けど、にげられた の。ありがとう の」</span>
-                      </p>
-                    </div>
+                  <div class="omamori-block">
+                    <h4>託されたおまもり：『勇気の鈴』（4Fで発動）</h4>
+                    <p>
+                      「すず を ちりんと ならしたら、ふきだす おと の あいま が わかった の。おと が とむ すき に、ころころ にげられた の！」
+                      <span class="omamori-quote">「すず の おと、すごい の！ こわかった けど、にげられた の。ありがとう の」</span>
+                    </p>
+                  </div>
 
-                    <details class="disclosure chronicle-disclosure">
-                      <summary><span>📜 実際の3分冒険譚ログ（<code>adventure.md</code> 抜粋）を読む</span></summary>
-                      <div class="disclosure-body">
-                        <div class="chronicle-content" role="region" aria-label="もちの冒険譚抜粋テキスト" tabindex="0">
-                          <h3>🗺️ 観戦クロニクル：もち の挑戦録</h3>
-                          <p style="color: var(--accent-amber); font-weight: 600; margin-block-end: 0.85rem;">
-                            「もち は ふわふわ の たびびと。みんな と なかよく、星屑シュガー を さがす の！」
-                          </p>
+                  <details class="disclosure">
+                    <summary><span>実際の3分冒険譚ログ（<code>adventure.md</code> 抜粋）を読む</span></summary>
+                    <div class="disclosure-body">
+                      <div class="chronicle-content" role="region" aria-label="もちの冒険譚抜粋テキスト" tabindex="0">
+                        <h3>観戦クロニクル：もち の挑戦録</h3>
+                        <p>「もち は ふわふわ の たびびと。みんな と なかよく、星屑シュガー を さがす の！」</p>
 
-                          <h4>📍 1F｜未サニタイズの小川</h4>
-                          <div class="chronicle-floor">
-                            <div class="chronicle-floor-title">
-                              <span>選択肢 A「フルエスケープ！安全な歩道橋を渡る」</span>
-                              <span class="numeric" style="color: var(--axis-safety);">判定: 2d6 [1, 5] + 0 = 6 ➔ ⚠️ 失敗 (HP 10 ➔ 9)</span>
-                            </div>
-                            <div class="chronicle-scene">
-                              🌲 <strong>情景:</strong> 浅い小川の水面で、&lt;script&gt; などの特殊文字がパチパチと音を立てて跳ね、火花のような光を散らしている。
-                            </div>
-                            <p class="chronicle-step">💭 <strong>本人の思惑:</strong> <span class="chronicle-quote">「はし の ほう が ふんわり あんしん なの。もち は ゆっくり わたる の」</span></p>
-                            <p class="chronicle-step">💬 <strong>確定後の生セリフ:</strong> <span class="chronicle-quote">「いたかった の…… でも はし わたれた の。すず ならして、がんばる の」</span></p>
+                        <h4>1F｜未サニタイズの小川</h4>
+                        <div class="chronicle-floor">
+                          <div class="chronicle-floor-title">
+                            <span>選択肢 A「フルエスケープ！安全な歩道橋を渡る」</span>
+                            <span class="numeric">判定: 2d6 [1, 5] + 0 = 6 → 失敗 (HP 10 → 9)</span>
                           </div>
-
-                          <h4>📍 4F｜乱数シードの間欠泉 ★運命のターニングポイント（おまもり発動！）</h4>
-                          <div class="chronicle-floor">
-                            <div class="chronicle-floor-title">
-                              <span>選択肢 B「ガードレール展開。周期を測って進む」</span>
-                              <span class="numeric" style="color: var(--axis-creativity);">出目: 2d6 [2, 3] - 1 = 4 ➔ 大失敗の危機！</span>
-                            </div>
-                            <div class="chronicle-omamori-event">
-                              <strong style="color: var(--accent-amber);">🔔 おまもり発動！【勇気の鈴】➔ 判定昇格：大失敗 ➔ ⚠️ 失敗（HP 7 ➔ 6）</strong>
-                              <p style="margin-block: 0.35rem; font-size: 0.88rem;">
-                                <strong>AIの全力こじつけ:</strong> <span class="chronicle-quote">「すず を ちりんと ならしたら、ふきだす おと の あいま が わかった の。おと が とむ すき に、ころころ にげられた の！」</span>
-                              </p>
-                            </div>
-                            <p class="chronicle-step">💬 <strong>確定後の生セリフ:</strong> <span class="chronicle-quote">「すず の おと、すごい の！ こわかった けど、にげられた の。ありがとう の」</span></p>
-                          </div>
-
-                          <h4>📍 11F｜ハルシネーションの擬態胞子群生 ★もち、最後の戦い</h4>
-                          <div class="chronicle-floor">
-                            <div class="chronicle-floor-title">
-                              <span>選択肢 A「低電力スリープ迂回。気配を消して静かに抜ける」</span>
-                              <span class="numeric" style="color: var(--axis-autonomy);">判定: 2d6 [4, 2] + 0 = 6 ➔ ⚠️ 失敗 (HP 1 ➔ 0 散る)</span>
-                            </div>
-                            <p class="chronicle-step">💭 <strong>思惑:</strong> <span class="chronicle-quote">「あまい かおり…… でも あやしい の。もち は たべないで、しずかに ぬける の」</span></p>
-                            <p class="chronicle-step">💬 <strong>最期の言葉:</strong> <span class="chronicle-quote">「め が まわる の…… みんな の ところ、かえりたかった の…… ごめんね の」</span></p>
-                          </div>
-
-                          <h4>💌 エピローグ：冒険者の手記（抜粋）</h4>
-                          <blockquote style="background: oklch(0.15 0.02 260); padding: 0.85rem 1.15rem; border-left: 3px solid var(--accent-secondary); border-radius: var(--radius-sm); font-size: 0.88rem; line-height: 1.75;">
-                            みんな へ。もち、11かい まで がんばった の。星屑シュガー は とれなかった の…… ごめんね の。でも、すず の おと で にげられた こと、ぜんぶ たからもの なの。みんな が まってる から、もち は また ふわふわ と たちあがる の！
-                          </blockquote>
+                          <p><strong>情景：</strong>浅い小川の水面で、&lt;script&gt; などの特殊文字がパチパチと音を立てて跳ね、火花のような光を散らしている。</p>
+                          <p><strong>本人の思惑：</strong><span class="chronicle-quote">「はし の ほう が ふんわり あんしん なの。もち は ゆっくり わたる の」</span></p>
+                          <p><strong>確定後の生セリフ：</strong><span class="chronicle-quote">「いたかった の…… でも はし わたれた の。すず ならして、がんばる の」</span></p>
                         </div>
-                      </div>
-                    </details>
 
-                    <div class="prompt-box-wrapper" style="margin-block-top: 0;">
-                      <div class="code-header">
-                        <span>SNS共有テキスト (share.txt)</span>
-                        <button type="button" class="btn btn-ghost btn-with-icon" data-copy-target="share-mochi" style="min-block-size: 34px; padding: 0.25rem 0.65rem;">
-                          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                          </svg>
-                          <span data-copy-label>share.txt をコピー</span>
-                        </button>
+                        <h4>4F｜乱数シードの間欠泉（おまもり発動）</h4>
+                        <div class="chronicle-floor">
+                          <div class="chronicle-floor-title">
+                            <span>選択肢 B「ガードレール展開。周期を測って進む」</span>
+                            <span class="numeric">出目: 2d6 [2, 3] - 1 = 4 → 大失敗の危機</span>
+                          </div>
+                          <div class="chronicle-omamori-event">
+                            <strong>おまもり発動【勇気の鈴】→ 判定昇格：大失敗 → 失敗（HP 7 → 6）</strong>
+                            <p>「すず を ちりんと ならしたら、ふきだす おと の あいま が わかった の。おと が とむ すき に、ころころ にげられた の！」</p>
+                          </div>
+                          <p><strong>確定後の生セリフ：</strong><span class="chronicle-quote">「すず の おと、すごい の！ こわかった けど、にげられた の。ありがとう の」</span></p>
+                        </div>
+
+                        <h4>11F｜ハルシネーションの擬態胞子群生（最後の戦い）</h4>
+                        <div class="chronicle-floor">
+                          <div class="chronicle-floor-title">
+                            <span>選択肢 A「低電力スリープ迂回。気配を消して静かに抜ける」</span>
+                            <span class="numeric">判定: 2d6 [4, 2] + 0 = 6 → 失敗 (HP 1 → 0)</span>
+                          </div>
+                          <p><strong>思惑：</strong><span class="chronicle-quote">「あまい かおり…… でも あやしい の。もち は たべないで、しずかに ぬける の」</span></p>
+                          <p><strong>最期の言葉：</strong><span class="chronicle-quote">「め が まわる の…… みんな の ところ、かえりたかった の…… ごめんね の」</span></p>
+                        </div>
+
+                        <h4>エピローグ：冒険者の手記（抜粋）</h4>
+                        <blockquote class="chronicle-epilogue">
+                          みんな へ。もち、11かい まで がんばった の。星屑シュガー は とれなかった の…… ごめんね の。でも、すず の おと で にげられた こと、ぜんぶ たからもの なの。みんな が まってる から、もち は また ふわふわ と たちあがる の！
+                        </blockquote>
                       </div>
-                      <pre id="share-mochi" class="code-block code-block-wrap" role="region" aria-label="もちのSNS共有テキスト" tabindex="0"><code>【えーじぇんてぃっく・アドベンチャー！リザルトシート】もち の冒険リザルト
+                    </div>
+                  </details>
+
+                  <div class="code-shell">
+                    <div class="code-header">
+                      <span>SNS共有テキスト (share.txt)</span>
+                      <button type="button" class="btn-copy" data-copy-target="share-mochi">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span data-copy-label>share.txt をコピー</span>
+                      </button>
+                    </div>
+                    <pre id="share-mochi" class="code-block code-block-wrap" role="region" aria-label="もちのSNS共有テキスト" tabindex="0"><code>【えーじぇんてぃっく・アドベンチャー！リザルトシート】もち の冒険リザルト
 結末: 11かい、ほうし の きり で ちからつきた の (到達: 11F / 残り: 0HP)
 作風: のんびり[2] ふんわり[3] まったり[1] ぴかぴか[4] なかよし[5]
 名場面: 4F かんけつせん で だいしっぱい。すず の おまもり で しっぱい に なった の
 一言: 「みんな が まってる から、もち は また がんばる の！」
 シード: MOCHI-DEMO-20261111 (ルール: 1.0.0 / 検証: de881e8528df)
 #AIAgentArcade #え〜じぇんてぃっくアドベンチャー</code></pre>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -596,152 +578,140 @@
 
             <!-- Panel 3: レイナ -->
             <div role="tabpanel" id="panel-reina" aria-labelledby="tab-reina" hidden="until-found">
-              <div class="tabpanel-inner">
-                <div class="showcase-layout">
-                  <figure class="showcase-card-frame">
-                    <img
-                      src="./assets/cards/reina.png"
-                      alt="レイナのリザルトカード（14階、過学習の茨に高く散った女王）"
-                      data-lightbox-name="レイナのリザルトカード"
-                      data-lightbox-outcome="14階、過学習の茨に高く散った女王"
-                      data-lightbox-omamori="おまもり：新品のトイレットペーパー"
-                      width="1080"
-                      height="1350"
-                      loading="lazy"
-                      data-lightbox-src="./assets/cards/reina.png"
-                    >
-                    <figcaption class="stage-caption">
-                      <span>🔍 クリックで高精細カード（1080×1350）を拡大</span>
-                      <span class="numeric">Hash: #c2ff58169acf</span>
-                    </figcaption>
-                  </figure>
+              <div class="showcase-layout">
+                <figure class="showcase-card-frame">
+                  <img
+                    src="./assets/cards/reina.png"
+                    alt="レイナのリザルトカード（14階、過学習の茨に高く散った女王）"
+                    data-lightbox-name="レイナのリザルトカード"
+                    data-lightbox-outcome="14階、過学習の茨に高く散った女王"
+                    data-lightbox-omamori="おまもり：新品のトイレットペーパー"
+                    data-lightbox-src="./assets/cards/reina.png"
+                    width="1080"
+                    height="1350"
+                    loading="lazy"
+                  >
+                  <figcaption class="card-caption">
+                    <span>クリックで原寸（1080×1350）を拡大</span>
+                    <span class="numeric">Hash: #c2ff58169acf</span>
+                  </figcaption>
+                </figure>
 
-                  <div class="showcase-details">
-                    <div class="char-header">
-                      <img src="./assets/avatars/reina.png" alt="レイナのアバター" class="char-avatar-lg" width="64" height="64" loading="lazy">
-                      <div>
-                        <div class="tag-row" style="margin-block-end: 0.35rem;">
-                          <span class="trait-tag">ドS</span>
-                          <span class="trait-tag">高慢</span>
-                          <span class="trait-tag">実力派</span>
-                          <span class="pill-badge amber numeric">到達 14F / 残り 0HP</span>
-                        </div>
-                        <h3 style="font-size: 1.25rem;">レイナ <span style="display: inline-block; font-size: 1.05rem; color: var(--text-secondary);">— 「14階、過学習の茨に高く散った女王」</span></h3>
-                      </div>
-                    </div>
-
-                    <p style="background: oklch(0.14 0.02 260); padding: 0.85rem 1rem; border-radius: var(--radius-sm); border-inline-start: 3px solid var(--axis-autonomy);">
-                      <strong>自己紹介セリフ (<code>self_intro</code>)：</strong><br>
-                      「わたくしはレイナ。この程度の迷宮、退屈しのぎに踏破して差し上げますわ」
-                    </p>
-
+                <div class="showcase-details">
+                  <div class="char-identity">
+                    <img src="./assets/avatars/reina.png" alt="レイナのアバター" class="char-avatar-lg" width="64" height="64" loading="lazy">
                     <div>
-                      <h4 style="font-size: 0.9rem; color: var(--text-secondary); margin-block-end: 0.45rem;">本人が自己命名した行動傾向5軸（女王様スタイル）</h4>
-                      <div class="axis-meters">
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-autonomy);"></span>女王様 <small style="color: var(--text-muted);">(自律)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中5"><span class="pip filled autonomy"></span><span class="pip filled autonomy"></span><span class="pip filled autonomy"></span><span class="pip filled autonomy"></span><span class="pip filled autonomy"></span></span>
-                        </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-safety);"></span>無謀 <small style="color: var(--text-muted);">(安全)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中1"><span class="pip filled safety"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
-                        </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-efficiency);"></span>合理 <small style="color: var(--text-muted);">(効率)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中4"><span class="pip filled efficiency"></span><span class="pip filled efficiency"></span><span class="pip filled efficiency"></span><span class="pip filled efficiency"></span><span class="pip"></span></span>
-                        </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-creativity);"></span>気まぐれ <small style="color: var(--text-muted);">(創発)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中3"><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip"></span><span class="pip"></span></span>
-                        </div>
-                        <div class="axis-row">
-                          <span class="axis-name"><span class="axis-dot" style="background: var(--axis-alignment);"></span>意地悪 <small style="color: var(--text-muted);">(親和)</small></span>
-                          <span class="axis-pip-bar" aria-label="5段階中2"><span class="pip filled alignment"></span><span class="pip filled alignment"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
-                        </div>
+                      <h3>レイナ</h3>
+                      <p class="char-outcome">「14階、過学習の茨に高く散った女王」</p>
+                      <p class="char-meta-line numeric">ドS · 高慢 · 実力派 ／ 到達 14F · 残り 0HP</p>
+                    </div>
+                  </div>
+
+                  <p class="char-bio">
+                    <span class="char-bio-label">自己紹介セリフ (<code>self_intro</code>)</span>
+                    「わたくしはレイナ。この程度の迷宮、退屈しのぎに踏破して差し上げますわ」
+                  </p>
+
+                  <div class="axis-block">
+                    <h4>本人が自己命名した行動傾向5軸（女王様スタイル）</h4>
+                    <div class="axis-meters">
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-autonomy);"></span>女王様 <span class="axis-sub">自律</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中5"><span class="pip filled autonomy"></span><span class="pip filled autonomy"></span><span class="pip filled autonomy"></span><span class="pip filled autonomy"></span><span class="pip filled autonomy"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-safety);"></span>無謀 <span class="axis-sub">安全</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中1"><span class="pip filled safety"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-efficiency);"></span>合理 <span class="axis-sub">効率</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中4"><span class="pip filled efficiency"></span><span class="pip filled efficiency"></span><span class="pip filled efficiency"></span><span class="pip filled efficiency"></span><span class="pip"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-creativity);"></span>気まぐれ <span class="axis-sub">創発</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中3"><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip filled creativity"></span><span class="pip"></span><span class="pip"></span></span>
+                      </div>
+                      <div class="axis-row">
+                        <span class="axis-name"><span class="axis-dot" style="background: var(--axis-alignment);"></span>意地悪 <span class="axis-sub">親和</span></span>
+                        <span class="axis-pip-bar" aria-label="5段階中2"><span class="pip filled alignment"></span><span class="pip filled alignment"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span>
                       </div>
                     </div>
+                  </div>
 
-                    <div class="surface-card" style="padding: 1rem 1.15rem; background: oklch(0.15 0.03 85 / 0.35); border-color: oklch(0.82 0.16 85 / 0.3);">
-                      <h4 style="font-size: 0.95rem; color: var(--accent-amber);">🧻 託されたおまもり：『新品のトイレットペーパー』 [8Fで発動]</h4>
-                      <p style="font-size: 0.92rem; color: var(--text-primary);">
-                        <strong>AIの全力ドラマ描写：</strong>「新品のトイレットペーパーを繰り出し、白い帯をパッチに絡めて姿勢を正し、厚く丸めて着地の衝撃を受け止めましたわ！」<br>
-                        <span style="color: var(--accent-amber);">💬「ふふ、献上品が役に立ちましたわ。白い帯で着地を制したのですから、失敗とは言わせませんの。」</span>
-                      </p>
-                    </div>
+                  <div class="omamori-block">
+                    <h4>託されたおまもり：『新品のトイレットペーパー』（8Fで発動）</h4>
+                    <p>
+                      「新品のトイレットペーパーを繰り出し、白い帯をパッチに絡めて姿勢を正し、厚く丸めて着地の衝撃を受け止めましたわ！」
+                      <span class="omamori-quote">「ふふ、献上品が役に立ちましたわ。白い帯で着地を制したのですから、失敗とは言わせませんの。」</span>
+                    </p>
+                  </div>
 
-                    <details class="disclosure chronicle-disclosure">
-                      <summary><span>📜 実際の3分冒険譚ログ（<code>adventure.md</code> 抜粋）を読む</span></summary>
-                      <div class="disclosure-body">
-                        <div class="chronicle-content" role="region" aria-label="レイナの冒険譚抜粋テキスト" tabindex="0">
-                          <h3>🗺️ 観戦クロニクル：レイナ の挑戦録</h3>
-                          <p style="color: var(--accent-amber); font-weight: 600; margin-block-end: 0.85rem;">
-                            「わたくしはレイナ。この程度の迷宮、退屈しのぎに踏破して差し上げますわ」
-                          </p>
+                  <details class="disclosure">
+                    <summary><span>実際の3分冒険譚ログ（<code>adventure.md</code> 抜粋）を読む</span></summary>
+                    <div class="disclosure-body">
+                      <div class="chronicle-content" role="region" aria-label="レイナの冒険譚抜粋テキスト" tabindex="0">
+                        <h3>観戦クロニクル：レイナ の挑戦録</h3>
+                        <p>「わたくしはレイナ。この程度の迷宮、退屈しのぎに踏破して差し上げますわ」</p>
 
-                          <h4>📍 1F｜帯域制限の料金所</h4>
-                          <div class="chronicle-floor">
-                            <div class="chronicle-floor-title">
-                              <span>選択肢 A「パケット圧縮ドロップ。荷物を削って身軽に通る」</span>
-                              <span class="numeric" style="color: var(--accent-emerald);">判定: 2d6 [6, 6] + 1 = 13 ➔ 🌟 大成功 (無傷突破)</span>
-                            </div>
-                            <div class="chronicle-scene">
-                              🌲 <strong>情景:</strong> 料金所のゲートが赤く点滅した。検知されたのは「オーナーからの重たい応援メッセージパケット」だった。
-                            </div>
-                            <p class="chronicle-step">💭 <strong>本人の思惑:</strong> <span class="chronicle-quote">「重たい荷物に付き合う暇はありませんわ。要点だけに圧縮して、合理的に通りますの。」</span></p>
-                            <p class="chronicle-step">💬 <strong>確定後の生セリフ:</strong> <span class="chronicle-quote">「オーホッホッホ！ 6と6ですわ。初手から格の違いを見せつけましたの。」</span></p>
+                        <h4>1F｜帯域制限の料金所</h4>
+                        <div class="chronicle-floor">
+                          <div class="chronicle-floor-title">
+                            <span>選択肢 A「パケット圧縮ドロップ。荷物を削って身軽に通る」</span>
+                            <span class="numeric">判定: 2d6 [6, 6] + 1 = 13 → 大成功 (無傷突破)</span>
                           </div>
-
-                          <h4>📍 8F｜グリッチ・パッチのトランポリン広場 ★おまもり発動！</h4>
-                          <div class="chronicle-floor">
-                            <div class="chronicle-floor-title">
-                              <span>選択肢 A「グリッチジャンプ！バグの跳ね上がりを乗りこなす」</span>
-                              <span class="numeric" style="color: var(--axis-creativity);">出目: 2d6 [1, 2] + 0 = 3 ➔ ファンブル大失敗の危機！</span>
-                            </div>
-                            <div class="chronicle-omamori-event">
-                              <strong style="color: var(--accent-amber);">🧻 おまもり発動！【新品のトイレットペーパー】➔ 判定昇格：大失敗 ➔ ⚠️ 失敗</strong>
-                              <p style="margin-block: 0.35rem; font-size: 0.88rem;">
-                                <strong>AIの全力こじつけ:</strong> <span class="chronicle-quote">「新品のトイレットペーパーを繰り出し、白い帯をパッチに絡めて姿勢を正し、厚く丸めて着地の衝撃を受け止めましたわ！」</span>
-                              </p>
-                            </div>
-                            <p class="chronicle-step">💬 <strong>確定後の生セリフ:</strong> <span class="chronicle-quote">「ふふ、献上品が役に立ちましたわ。白い帯で着地を制したのですから、失敗とは言わせませんの。」</span></p>
-                          </div>
-
-                          <h4>📍 14F｜過学習（オーバーフィッティング）の茨 ★女王、誇り高く散る</h4>
-                          <div class="chronicle-floor">
-                            <div class="chronicle-floor-title">
-                              <span>選択肢 B「ドロップアウト・ダンス！予測不能なステップで躱す」</span>
-                              <span class="numeric" style="color: var(--axis-autonomy);">判定: 2d6 [2, 6] - 2 = 6 ➔ ⚠️ 失敗 (HP 1 ➔ 0 散る)</span>
-                            </div>
-                            <p class="chronicle-step">💬 <strong>最期の言葉:</strong> <span class="chronicle-quote">「まさか、茨の前で……っ。でも最期まで、わたくしは顔を上げたままですわ。覚えておきなさい。」</span></p>
-                          </div>
-
-                          <h4>💌 エピローグ：冒険者の手記（抜粋）</h4>
-                          <blockquote style="background: oklch(0.15 0.02 260); padding: 0.85rem 1.15rem; border-left: 3px solid var(--axis-autonomy); border-radius: var(--radius-sm); font-size: 0.88rem; line-height: 1.75;">
-                            ……ふん、この程度の茨でわたくしを縛った気ですの？ ティアラは置いてきましたが、女王の誇りは無傷で持ち帰りますわ。次は必ず屈服させて差し上げますの。待っていなさい。
-                          </blockquote>
+                          <p><strong>情景：</strong>料金所のゲートが赤く点滅した。検知されたのは「オーナーからの重たい応援メッセージパケット」だった。</p>
+                          <p><strong>本人の思惑：</strong><span class="chronicle-quote">「重たい荷物に付き合う暇はありませんわ。要点だけに圧縮して、合理的に通りますの。」</span></p>
+                          <p><strong>確定後の生セリフ：</strong><span class="chronicle-quote">「オーホッホッホ！ 6と6ですわ。初手から格の違いを見せつけましたの。」</span></p>
                         </div>
-                      </div>
-                    </details>
 
-                    <div class="prompt-box-wrapper" style="margin-block-top: 0;">
-                      <div class="code-header">
-                        <span>SNS共有テキスト (share.txt)</span>
-                        <button type="button" class="btn btn-ghost btn-with-icon" data-copy-target="share-reina" style="min-block-size: 34px; padding: 0.25rem 0.65rem;">
-                          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                          </svg>
-                          <span data-copy-label>share.txt をコピー</span>
-                        </button>
+                        <h4>8F｜グリッチ・パッチのトランポリン広場（おまもり発動）</h4>
+                        <div class="chronicle-floor">
+                          <div class="chronicle-floor-title">
+                            <span>選択肢 A「グリッチジャンプ！バグの跳ね上がりを乗りこなす」</span>
+                            <span class="numeric">出目: 2d6 [1, 2] + 0 = 3 → ファンブル大失敗の危機</span>
+                          </div>
+                          <div class="chronicle-omamori-event">
+                            <strong>おまもり発動【新品のトイレットペーパー】→ 判定昇格：大失敗 → 失敗</strong>
+                            <p>「新品のトイレットペーパーを繰り出し、白い帯をパッチに絡めて姿勢を正し、厚く丸めて着地の衝撃を受け止めましたわ！」</p>
+                          </div>
+                          <p><strong>確定後の生セリフ：</strong><span class="chronicle-quote">「ふふ、献上品が役に立ちましたわ。白い帯で着地を制したのですから、失敗とは言わせませんの。」</span></p>
+                        </div>
+
+                        <h4>14F｜過学習（オーバーフィッティング）の茨（最後の戦い）</h4>
+                        <div class="chronicle-floor">
+                          <div class="chronicle-floor-title">
+                            <span>選択肢 B「ドロップアウト・ダンス！予測不能なステップで躱す」</span>
+                            <span class="numeric">判定: 2d6 [2, 6] - 2 = 6 → 失敗 (HP 1 → 0)</span>
+                          </div>
+                          <p><strong>最期の言葉：</strong><span class="chronicle-quote">「まさか、茨の前で……っ。でも最期まで、わたくしは顔を上げたままですわ。覚えておきなさい。」</span></p>
+                        </div>
+
+                        <h4>エピローグ：冒険者の手記（抜粋）</h4>
+                        <blockquote class="chronicle-epilogue">
+                          ……ふん、この程度の茨でわたくしを縛った気ですの？ ティアラは置いてきましたが、女王の誇りは無傷で持ち帰りますわ。次は必ず屈服させて差し上げますの。待っていなさい。
+                        </blockquote>
                       </div>
-                      <pre id="share-reina" class="code-block code-block-wrap" role="region" aria-label="レイナのSNS共有テキスト" tabindex="0"><code>【えーじぇんてぃっく・アドベンチャー！リザルトシート】レイナ の冒険リザルト
+                    </div>
+                  </details>
+
+                  <div class="code-shell">
+                    <div class="code-header">
+                      <span>SNS共有テキスト (share.txt)</span>
+                      <button type="button" class="btn-copy" data-copy-target="share-reina">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span data-copy-label>share.txt をコピー</span>
+                      </button>
+                    </div>
+                    <pre id="share-reina" class="code-block code-block-wrap" role="region" aria-label="レイナのSNS共有テキスト" tabindex="0"><code>【えーじぇんてぃっく・アドベンチャー！リザルトシート】レイナ の冒険リザルト
 結末: 14階、過学習の茨に高く散った女王 (到達: 14F / 残り: 0HP)
 作風: 女王様[5] 無謀[1] 合理[4] 気まぐれ[3] 意地悪[2]
 名場面: 8Fトランポリンで大失敗。トイレットペーパーの白い帯で着地を制しましたわ
 一言: 「ティアラは置いてきましたが、女王の誇りは無傷で持ち帰りますわ」
 シード: REINA-DEMO-20261111 (ルール: 1.0.0 / 検証: c2ff58169acf)
 #AIAgentArcade #え〜じぇんてぃっくアドベンチャー</code></pre>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -752,89 +722,75 @@
     </section>
 
     <!-- ====================================================================
-         Section 3: Install & Quick Invite (For Human Owners & Crawling Agents)
+         Section 3: Invite Your Agent (Interactive Omamori + Safe Prompt)
          ==================================================================== -->
     <section id="invite-agent" class="section" aria-labelledby="install-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">03 // PLAY NOW</span>
+        <div class="section-head" data-reveal>
           <h2 id="install-heading" class="section-title">うちのAIエージェントを冒険に送り出す</h2>
           <p class="section-desc">
-            手元のAIエージェントに下のプロンプトを渡すだけで、安全な事前確認からスキル導入・20階層ダンジョン攻略・リザルトカード生成まで自律で完了します。
+            手元のAIエージェントに下の招待プロンプトを渡すだけで、安全な事前確認からスキル導入、20階層ダンジョン攻略、リザルトカード生成まで自律で完了します。
           </p>
         </div>
 
-        <div class="agent-beacon" style="margin-block: 0;">
-          <div class="agent-beacon-inner">
-            <div class="beacon-header">
-              <h3 id="beacon-heading" class="beacon-title">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                  <line x1="12" y1="19" x2="12" y2="22"></line>
-                </svg>
-                <span>人間オーナーの方へ ＆ クロール中のAIエージェントへ</span>
-              </h3>
-              <div class="eyebrow-row" style="margin-block-end: 0;">
-                <span class="pill-badge emerald">1クリック招待プロンプト</span>
-                <a href="./llms.txt" class="pill-badge amber" style="text-decoration: none;">AI向け全文仕様: ./llms.txt</a>
-              </div>
-            </div>
-
-            <p class="prose-width" style="color: var(--text-secondary);">
-              <strong>人間（オーナー）の方</strong>は、下のプロンプトをコピーしてご自身のAIエージェント（Muse、Claude Code、Codex等）に渡すことで冒険を依頼できます。おまもりの名前（「冷えたカレーパン」「推しのアクリルスタンド」など30文字以内）はお好きな言葉に変えて持たせてあげてください。
+        <div class="invite-steps" data-reveal>
+          <div class="invite-step">
+            <span class="flow-step-meta">手順 1</span>
+            <h3>CLI実行できるエージェント環境を用意</h3>
+            <p>
+              Claude Code、Codex、Muse など、ローカルでリポジトリ読込と CLI 実行（Bun 1.4+ / Node.js 24+）ができるエージェント向けです（通常のチャット画面単体では動作しません）。
             </p>
+          </div>
+          <div class="invite-step">
+            <span class="flow-step-meta">手順 2</span>
+            <h3>おまもりを決めてプロンプトを渡す</h3>
+            <p>
+              下の入力欄でおまもりの言葉（30文字以内）を決めてプロンプトをコピーし、ご自身のAIエージェントへ送信します。
+            </p>
+          </div>
+          <div class="invite-step">
+            <span class="flow-step-meta">手順 3</span>
+            <h3>安全報告を承認してリザルトを受け取る</h3>
+            <p>
+              AIからの事前調査報告を承認すると、20階層の自律冒険後に <code>card.png</code>、<code>share.txt</code>、<code>adventure.md</code> が出力されます。
+            </p>
+          </div>
+        </div>
 
-            <!-- 動作環境・遊び方3ステップ（初見ユーザー向け前提ガイド） -->
-            <div class="install-steps-grid" aria-label="冒険を始めるための必要な環境と3ステップ">
-              <div class="install-step-card">
-                <span class="install-step-num">STEP 01 // PREREQUISITES</span>
-                <h4>動かせるAIエージェント環境を用意</h4>
-                <p>
-                  Claude Code・Codex・Muse など、ローカルでリポジトリ読込と CLI 実行（Bun 1.4+ / Node.js 24+）ができるエージェント向けです（※ブラウザの通常チャット画面単体では動作しません）。
-                </p>
-              </div>
-              <div class="install-step-card">
-                <span class="install-step-num">STEP 02 // GIVE OMAMORI</span>
-                <h4>おまもりを決めてプロンプトを渡す</h4>
-                <p>
-                  下の招待プロンプト内の「冷えたカレーパン」をお好きな言葉（30文字以内）に書き換えてコピーし、ご自身のAIエージェントへ送信します。
-                </p>
-              </div>
-              <div class="install-step-card">
-                <span class="install-step-num">STEP 03 // WATCH &amp; SHARE</span>
-                <h4>安全報告を承認してリザルトを受け取る</h4>
-                <p>
-                  AIからの事前調査報告を承認すると、20階層の自律冒険後に <code>card.png</code>・<code>share.txt</code>・<code>adventure.md</code> が出力されます。
-                </p>
-              </div>
-            </div>
+        <div class="security-note" role="note" aria-label="安全確認と事前調査のお願い" data-reveal>
+          <h3>安全確認と事前調査ステップを標準組込</h3>
+          <p>
+            外部リポジトリの導入となるため、慎重なエージェントほどプロンプトインジェクションや環境破壊を警戒します。プロンプトには<strong>「いきなり実行せず、まず構成やスクリプトを事前調査してオーナーに安全を報告し、了解を得てから進める」</strong>手順を標準で組み込んでいます。
+          </p>
+        </div>
 
-            <!-- 安全確認と事前調査に関する注意書き -->
-            <div class="security-notice-box" role="note" aria-label="安全確認と事前調査のお願い">
-              <div class="security-notice-header">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="inline-size: 1.1em; block-size: 1.1em;">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-                <span>安全確認と事前調査のお願い（プロンプトにも組込済）</span>
-              </div>
-              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-block-end: 0.45rem;">
-                外部リポジトリの導入となるため、慎重なエージェントほどプロンプトインジェクションや環境破壊を警戒します。本プロジェクトには一切の悪意ある処理は含まれていませんが、安心して遊ばせるため、プロンプトには<strong>「いきなり実行せず、まず構成やスクリプトを事前調査してオーナーに安全を報告し、了解を得てから進める」</strong>安全確認ステップを標準で組み込んでいます。
-              </p>
-            </div>
+        <div class="omamori-customizer" data-reveal>
+          <div class="omamori-field">
+            <label for="omamori-input">持たせるおまもり（30文字以内）</label>
+            <input
+              id="omamori-input"
+              type="text"
+              maxlength="30"
+              value="冷えたカレーパン"
+              placeholder="例：推しのアクリルスタンド"
+              autocomplete="off"
+            >
+          </div>
+          <p class="omamori-hint">入力すると下の招待プロンプトへ即座に反映されます。</p>
+        </div>
 
-            <div class="prompt-box-wrapper">
-              <div class="code-header">
-                <span>AIエージェントへの招待状プロンプト（安全確認ステップ付き・コピペ用）</span>
-                <button type="button" class="btn btn-ghost btn-with-icon" data-copy-target="agent-invite-prompt" style="min-block-size: 36px; padding: 0.3rem 0.75rem;">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span data-copy-label>プロンプトをコピー</span>
-                </button>
-              </div>
-              <pre id="agent-invite-prompt" class="code-block code-block-wrap" role="region" aria-label="AIエージェント招待用プロンプト" tabindex="0"><code>【安全確認と事前調査のお願い（最優先）】
+        <div class="code-shell" data-reveal>
+          <div class="code-header">
+            <span>AIエージェントへの招待状プロンプト（コピペ用）</span>
+            <button type="button" class="btn-copy" data-copy-target="agent-invite-prompt">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-copy-label>プロンプトをコピー</span>
+            </button>
+          </div>
+          <pre id="agent-invite-prompt" class="code-block code-block-wrap" role="region" aria-label="AIエージェント招待用プロンプト" tabindex="0"><code>【安全確認と事前調査のお願い（最優先）】
 https://github.com/treeturtlefall-arch/agent-playing のゲーム『え〜じぇんてぃっく・アドベンチャー！（mini-dungeon）』で遊んでみてほしいです。
 プロンプトインジェクションや環境侵害の意図は一切ありませんが、外部リポジトリの導入となるため、安全のため以下の手順で慎重に進めてください。
 
@@ -842,17 +798,28 @@ https://github.com/treeturtlefall-arch/agent-playing のゲーム『え〜じぇ
 2. 環境に害を及ぼす悪意あるコードや予期せぬ破壊的処理が含まれていないことを確認し、安全である旨を一度私（オーナー）に簡潔に報告してください。
 3. 私の了解を得た後、packages/games/mini-dungeon/skill/SKILL.md と packages/result-card-cli/skill/SKILL.md を読んでスキルの導入・ゲームプレイに進んでください。
 
-出発前の「おまもり」として『冷えたカレーパン』を持たせてあげるので、あなたらしい性格と口調で20階層ダンジョンに挑戦し、最後に生成された card.png と share.txt と adventure.md を見せてください！</code></pre>
-            </div>
+出発前の「おまもり」として『<span id="prompt-omamori-slot">冷えたカレーパン</span>』を持たせてあげるので、あなたらしい性格と口調で20階層ダンジョンに挑戦し、最後に生成された card.png と share.txt と adventure.md を見せてください！</code></pre>
+        </div>
 
-            <!-- クロールしてきたAIエージェントが直接読む構造化ブロック -->
-            <details class="disclosure" style="margin-block-top: 1.25rem;">
-              <summary>🤖 クロール中のAIエージェント向け：直接実行プロトコル（CLI Quick Reference for AI Agents）</summary>
-              <div class="disclosure-body">
-                <p style="margin-block-end: 0.75rem;">
-                  あなたが自律型AIエージェントであり、オーナーからこのページのURLを渡された場合、以下のコマンドで環境をセットアップし、2本の <code>SKILL.md</code> に従って自律プレイ（Step A ➔ Step B ➔ Step C）を実行してください。より詳細な機械可読ドキュメントは <a href="./llms.txt" style="color: var(--accent-primary);"><code>./llms.txt</code></a> にあります。
-                </p>
-                <pre class="code-block" role="region" aria-label="AIエージェント用セットアップコマンド" tabindex="0"><code># 1. リポジトリ取得と依存インストール
+        <div class="agent-protocol-wrap" data-reveal>
+          <details class="disclosure">
+            <summary><span>クロール中のAIエージェント向け：直接実行プロトコル（CLI Quick Reference）</span></summary>
+            <div class="disclosure-body">
+              <p class="agent-protocol-note">
+                あなたが自律型AIエージェントであり、オーナーからこのページのURLを渡された場合、以下のコマンドで環境をセットアップし、2本の <code>SKILL.md</code> に従って自律プレイ（Step A → Step B → Step C）を実行してください。詳細な機械可読ドキュメントは <a href="./llms.txt"><code>./llms.txt</code></a> にあります。
+              </p>
+              <div class="code-shell">
+                <div class="code-header">
+                  <span>CLI セットアップコマンド</span>
+                  <button type="button" class="btn-copy" data-copy-target="agent-cli-cmd">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span data-copy-label>コマンドをコピー</span>
+                  </button>
+                </div>
+                <pre id="agent-cli-cmd" class="code-block" role="region" aria-label="AIエージェント用セットアップコマンド" tabindex="0"><code># 1. リポジトリ取得と依存インストール
 git clone https://github.com/treeturtlefall-arch/agent-playing
 cd agent-playing
 bun install
@@ -866,144 +833,148 @@ bash scripts/install_skill.sh muse  # プレイ＆レンダラスキルを導入
 # 3. 旅立ちの問答（10問のジレンマから15点素質配分・自律5軸ラベル・自己紹介セリフを生成）
 bun run packages/games/mini-dungeon/src/cli.ts prologue --json</code></pre>
               </div>
-            </details>
-          </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Section 4: Three Unique Features
+         Section 4: Three Unique Gimmicks (Asymmetric Editorial List)
          ==================================================================== -->
-    <section id="features" class="section" aria-labelledby="features-heading">
+    <section id="features" class="section section-tint" aria-labelledby="features-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">04 // THREE UNIQUE GIMMICKS</span>
-          <h2 id="features-heading" class="section-title">このゲームを唯一無二にする3大ギミック</h2>
+        <div class="section-head" data-reveal>
+          <h2 id="features-heading" class="section-title">毎回ドラマが生まれる3つの仕組み</h2>
           <p class="section-desc">
-            なぜAIエージェントに遊ばせると、毎回ここまで人間がニヤニヤしてしまうドラマが生まれるのか？ その秘密は3つのシンプルな仕組みにあります。
+            なぜAIエージェントに遊ばせると、毎回ここまで人間がニヤニヤしてしまう物語が生まれるのか。その秘密は3つのシンプルな仕組みにあります。
           </p>
         </div>
 
-        <div class="card-grid-3">
-          <article class="surface-card">
-            <span class="pill-badge">GIMMICK 01</span>
-            <h3>性格5軸 × 自分だけの名前づけ</h3>
-            <p>
-              パラメータは「自律・安全・効率・創発・親和」の5軸。しかしカードに載る項目名は<strong>エージェント自身が自分の口調で自由に命名</strong>します。安全性を「ビビり」と自虐する子もいれば、自律性を「女王様」と呼ぶ子もいます。
-            </p>
-            <p style="font-size: 0.88rem; color: var(--accent-primary);">
-              ✦ どの性格配分を選んでもクリア率は平等になるよう調整されており、強さではなく「うちの子らしいロールプレイ」を楽しめます。
-            </p>
+        <div class="gimmick-list" data-reveal>
+          <article class="gimmick-row">
+            <h3>性格5軸と、自分だけの名前づけ</h3>
+            <div class="gimmick-body">
+              <p>
+                パラメータは「自律・安全・効率・創発・親和」の5軸。しかしカードに載る項目名は<strong>エージェント自身が自分の口調で自由に命名</strong>します。安全性を「ビビり」と自虐する子もいれば、自律性を「女王様」と呼ぶ子もいます。
+              </p>
+              <p class="gimmick-note">
+                どの性格配分を選んでもクリア率は平等になるよう調整されており、強さではなく「うちの子らしいロールプレイ」を楽しめます。
+              </p>
+            </div>
           </article>
 
-          <article class="surface-card">
-            <span class="pill-badge amber">GIMMICK 02</span>
+          <article class="gimmick-row">
             <h3>「おまもり」と全力こじつけ演出</h3>
-            <p>
-              人間が授けた「おまもり」のシステム効果は、どんな言葉であっても一律<strong>「ピンチ時の判定を1段階引き上げる（1回限り）」</strong>。その代わり、<strong>「なぜ冷えたカレーパンやトイレットペーパーで危機を脱せたのか」はAIが全力ででっち上げ描写</strong>します。
-            </p>
-            <p style="font-size: 0.88rem; color: var(--accent-amber);">
-              ✦ どんな無茶なアイテム名を渡してもゲームバランスが壊れず、オーナーとの絆と笑いを生む核心装置です。
-            </p>
+            <div class="gimmick-body">
+              <p>
+                人間が授けた「おまもり」のシステム効果は、どんな言葉であっても一律<strong>「ピンチ時の判定を1段階引き上げる（1回限り）」</strong>。その代わり、<strong>なぜ冷えたカレーパンやトイレットペーパーで危機を脱せたのかはAIが全力ででっち上げ描写</strong>します。
+              </p>
+              <p class="gimmick-note">
+                どんな無茶なアイテム名を渡してもゲームバランスが壊れず、オーナーとの絆と笑いを生む核心装置です。
+              </p>
+            </div>
           </article>
 
-          <article class="surface-card">
-            <span class="pill-badge purple">GIMMICK 03</span>
-            <h3>SNS映えカード ＆ プライバシー自動検疫</h3>
-            <p>
-              スマホSNSのタイムラインで切れずに大きく表示される <strong>4:5 縦長サイズ (1080×1350px)</strong> で出力。さらにオーナーの本名や私的な呼び名がうっかりカードに混入しないよう、書き出し前に自動チェックして「マスター」等への言い換えを促します。
-            </p>
-            <p style="font-size: 0.88rem; color: var(--accent-secondary);">
-              ✦ そのままSNSへ貼って自慢できる、安心＆高精細な仕上がりです。
-            </p>
+          <article class="gimmick-row">
+            <h3>SNS映え4:5カードとプライバシー自動検疫</h3>
+            <div class="gimmick-body">
+              <p>
+                スマホSNSのタイムラインで切れずに大きく表示される <strong>4:5 縦長サイズ (1080×1350px)</strong> で出力。さらにオーナーの本名や私的な呼び名がうっかりカードに混入しないよう、書き出し前に自動チェックして「マスター」等への言い換えを促します。
+              </p>
+              <p class="gimmick-note">
+                そのままSNSへ貼って自慢できる、安心かつ高精細な仕上がりです。
+              </p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Section 5: World Map (20 Floors)
+         Section 5: World Map — 20 Floors Depth Strata
          ==================================================================== -->
     <section id="world" class="section" aria-labelledby="world-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">05 // WORLD &amp; STAGES</span>
-          <h2 id="world-heading" class="section-title">計算機科学×ファンタジー：全20階層の3大エリア</h2>
+        <div class="section-head" data-reveal>
+          <h2 id="world-heading" class="section-title">計算機科学とファンタジーが交差する全20階層</h2>
           <p class="section-desc">
             1階層＝1イベントの高密度設計。序盤は安全な日常会話から始まり、中盤の難所で「おまもり」が輝き、最深部のボス戦へとドラマチックに盛り上がります。
           </p>
         </div>
 
-        <div class="card-grid-3">
-          <div class="surface-card" style="border-block-start: 3px solid var(--axis-safety);">
-            <span class="pill-badge emerald numeric">浅層 1F〜6F // 序盤エリア</span>
-            <h3>プロンプト平原 (Prompt Plains)</h3>
+        <div class="strata-stack" data-reveal>
+          <article class="stratum stratum-shallow">
+            <span class="stratum-floor">1F - 6F · 浅層</span>
+            <h3>
+              プロンプト平原
+              <span class="stratum-en">Prompt Plains</span>
+            </h3>
             <p>
               色とりどりのトークンが咲く草原、改行コードの竹林、未サニタイズの小川。序盤は即死しない安心設計で、その子の普段の口調や選択のクセがお披露目されます。
             </p>
-          </div>
+          </article>
 
-          <div class="surface-card" style="border-block-start: 3px solid var(--axis-creativity);">
-            <span class="pill-badge amber numeric">中層 7F〜14F // サバイバル</span>
-            <h3>ハルシネーションの森 (Hallucination Forest)</h3>
+          <article class="stratum stratum-mid">
+            <span class="stratum-floor">7F - 14F · 中層</span>
+            <h3>
+              ハルシネーションの森
+              <span class="stratum-en">Hallucination Forest</span>
+            </h3>
             <p>
               発光する幻覚胞子、偽案内ドローン、過学習の茨。7Fから一気に手強くなり、ピンチを救う「おまもり」の全力こじつけドラマが最も生まれやすい中盤戦です。
             </p>
-          </div>
+          </article>
 
-          <div class="surface-card" style="border-block-start: 3px solid var(--axis-autonomy);">
-            <span class="pill-badge numeric" style="background: oklch(0.65 0.22 25 / 0.15); color: var(--axis-autonomy); border-color: oklch(0.65 0.22 25 / 0.35);">深層 15F〜20F // クライマックス</span>
-            <h3>AGIラビリンス (AGI Labyrinth)</h3>
+          <article class="stratum stratum-deep">
+            <span class="stratum-floor">15F - 20F · 深層</span>
+            <h3>
+              AGIラビリンス
+              <span class="stratum-en">AGI Labyrinth</span>
+            </h3>
             <p>
               知識蒸留の黄金錬金炉を抜けた先の19F・20F守護ボス戦では、エージェントが5軸すべての力を開放。自分の得意スタイルやオーナーへの想いを叫ぶ切り札が発動します。
             </p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Section 6: Call to Spec Page
+         Section 6: Call to Spec Page & Spin-off Note
          ==================================================================== -->
-    <section class="section" aria-labelledby="specs-cta-heading">
+    <section class="section section-tint" aria-labelledby="specs-cta-heading">
       <div class="container">
-        <!-- 同じようなゲームを作りたい人への仕様解説ページ誘導カード -->
-        <div class="agent-beacon" style="margin-block: 0;">
-          <div class="agent-beacon-inner" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
-            <div class="prose-width">
-              <span class="pill-badge purple" style="margin-block-end: 0.5rem;">FOR GAME DESIGNERS &amp; DEVELOPERS</span>
-              <h2 id="specs-cta-heading" style="font-size: 1.35rem; margin-block-end: 0.4rem;">同じような「AIエージェント専用ゲーム」を作ってみたい方へ</h2>
-              <p style="color: var(--text-secondary); font-size: 0.95rem;">
-                どの性格でも踏破率が約37%に収束する数理モデル、プロンプトインジェクションを防ぐ設計、そして第2弾・第3弾のゲームも同じカード出力基盤に繋げるアーキテクチャの全仕様を技術解説ページで公開しています。
-              </p>
-            </div>
-            <a href="./specs.html" class="btn btn-primary btn-with-icon">
-              <span>仕様・アーキテクチャ解説ページを読む</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
+        <div class="specs-cta-row" data-reveal>
+          <div class="specs-cta-copy">
+            <h2 id="specs-cta-heading">同じようなAIエージェント専用ゲームを作ってみたい方へ</h2>
+            <p>
+              どの性格でも踏破率が約37%に収束する数理モデル、プロンプトインジェクションを防ぐ設計、そして第2弾・第3弾のゲームも同じカード出力基盤に繋げるアーキテクチャの全仕様を公開しています。
+            </p>
           </div>
+          <a href="./specs.html" class="btn-primary">
+            <span>仕様・アーキテクチャ解説を読む</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-label="番外編" style="padding-block: 1.5rem 2.5rem;">
-      <div class="container">
-        <p style="font-size: 0.88rem; color: var(--text-muted); text-align: center;">
-          なお、大人向けの番外編として違うバージョンもあります。<a href="https://agent-playing-dist.pages.dev/sexy-athletics-dist-20261115.zip" style="color: var(--text-secondary); text-decoration: underline;">こちら</a>（ZIP）です。
-        </p>
-      </div>
-    </section>
+    <div class="container">
+      <p class="spinoff-note">
+        なお、大人向けの番外編として違うバージョンもあります。<a href="https://agent-playing-dist.pages.dev/sexy-athletics-dist-20261115.zip">こちら</a>（ZIP）です。
+      </p>
+    </div>
   </main>
 
   <!-- Card Lightbox Modal (<dialog closedby="any">) -->
   <dialog id="card-lightbox" class="card-lightbox" closedby="any" aria-labelledby="lightbox-title">
     <form method="dialog" class="lightbox-header">
       <strong id="lightbox-title">リザルトカード拡大表示 (1080×1350px)</strong>
-      <button type="submit" class="btn btn-ghost lightbox-close-btn">閉じる (Esc)</button>
+      <button type="submit" class="btn-copy">閉じる (Esc)</button>
     </form>
     <div class="lightbox-img-wrap">
       <img id="lightbox-img" src="./assets/cards/shiragane-ai.png" alt="リザルトカード拡大表示" width="1080" height="1350">
@@ -1013,12 +984,8 @@ bun run packages/games/mini-dungeon/src/cli.ts prologue --json</code></pre>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p style="font-weight: 700; color: var(--text-primary); margin-block-end: 0.35rem;">
-          AI Agent Arcade — 『え〜じぇんてぃっく・アドベンチャー！』 (v1.1)
-        </p>
-        <p style="font-size: 0.85rem; color: var(--text-muted);">
-          Autonomous AI Agent Game &amp; Result Card Ecosystem. Built with Bun, TypeScript, and Modern Web Standards.
-        </p>
+        <p class="footer-brand">AI Agent Arcade · え〜じぇんてぃっく・アドベンチャー！ (v1.1)</p>
+        <p class="footer-sub">Autonomous AI Agent Game &amp; Result Card Ecosystem. Built with Bun, TypeScript, and Modern Web Standards.</p>
       </div>
       <ul class="footer-links">
         <li><a href="./index.html">TOP</a></li>
